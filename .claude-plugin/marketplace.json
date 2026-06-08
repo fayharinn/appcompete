@@ -5,14 +5,13 @@
   "owner": {
     "name": "AppCompete"
   },
-  "pluginRoot": "./plugins",
   "plugins": [
     {
       "name": "appcompete-aso",
       "description": "ASO intelligence: Rank Tracker, keyword rankings & history, ratings by country, competitor keyword reverse-engineering and AI suggestions.",
       "author": { "name": "AppCompete" },
       "category": "productivity",
-      "source": "appcompete-aso",
+      "source": "./plugins/appcompete-aso",
       "homepage": "https://appcompete.com"
     }
   ]
