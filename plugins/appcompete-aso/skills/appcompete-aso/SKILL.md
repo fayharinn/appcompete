@@ -1,50 +1,50 @@
 ---
 name: appcompete-aso
-description: Pilote le Rank Tracker / ASO d'AppCompete via le serveur MCP "appcompete" — liste les apps trackées, leurs keywords et rankings, ajoute apps/keywords, reverse-engineere les keywords de concurrents, suggestions IA, ratings par pays, recherche App Store. À utiliser quand l'utilisateur parle de ses apps trackées, de mots-clés ASO, de rankings, de concurrents, ou veut ajouter/annoter du suivi de keywords.
+description: Drive AppCompete's Rank Tracker / ASO via the "appcompete" MCP server — list tracked apps, their keywords and rankings, add apps/keywords, reverse-engineer competitor keywords, AI suggestions, ratings by country, live App Store search. Use whenever the user talks about their tracked apps, ASO keywords, rankings, competitors, or wants to add/annotate keyword tracking.
 ---
 
 # AppCompete — Rank Tracker & ASO (MCP)
 
-Ce skill interroge le serveur MCP distant **`appcompete`** (endpoint `/api/mcp`) pour piloter le
-Rank Tracker et les analyses ASO. Tout est scopé au compte via la clé API (Bearer).
+This skill queries the remote MCP server **`appcompete`** (endpoint `/api/mcp`) to drive the Rank
+Tracker and ASO analysis. Everything is scoped to the account via the API key (Bearer).
 
-## Prérequis — clé API
-Auth via la variable d'environnement `APPCOMPETE_API_KEY` (utilisée par le MCP du plugin).
-1. App AppCompete → **Réglages → Clés API (MCP)** → *Generate* (clé `ac_live_…`, affichée une fois).
-2. `export APPCOMPETE_API_KEY="ac_live_…"` avant de lancer le client.
-3. Sans clé valide → `401`. Lance `/appcompete-setup` pour être guidé + vérifier la connexion.
+## Prerequisite — API key
+Auth uses the `APPCOMPETE_API_KEY` environment variable (consumed by the plugin's MCP server).
+1. In AppCompete → **Settings → API keys (MCP)** → *Generate* (an `ac_live_…` key, shown once).
+2. `export APPCOMPETE_API_KEY="ac_live_…"` before launching the client.
+3. Without a valid key → `401`. Run `/appcompete-setup` for guided config + a connection test.
 
-## Outils disponibles
+## Available tools
 
-| Outil | Rôle |
+| Tool | Purpose |
 |---|---|
-| `list_apps` | Lister toutes les apps trackées (+ plan & limites) |
-| `get_app_keywords` `{appleId, country?}` | Keywords trackés d'une app : position/popularité/difficulté/note |
-| `search_rankings` `{appleId, country?, days?, history?}` | Rankings d'une app, historique optionnel (trend/jour, delta) |
-| `get_app_ratings` `{appleId?\|query?, country?, history?}` | Ratings par storefront (live) + deltas jour/jour (apps sous Competitor Watch) |
-| `extract_competitors_keywords` `{appleId?\|query?, country?}` | Reverse-engineering des keywords d'un concurrent (mining NLP) |
-| `add_app` `{appleId?\|query?, isOwn?, country?}` | Ajouter une app au Rank Tracker (`isOwn` = ses propres apps) |
-| `add_keywords` `{appleId, keywords[], country?}` | Ajouter jusqu'à 20 keywords + snapshot immédiat |
-| `set_keyword_note` `{id, note?}` | Définir/mettre à jour/supprimer (note vide) la note d'un keyword |
-| `search_app_store` `{query, country?, limit?}` | Recherche App Store live (pour trouver un `appleId`) |
-| `get_keyword_suggestions` `{appleId, country?}` | Suggestions de keywords scorées par opportunité |
+| `list_apps` | List all tracked apps (+ plan & limits) |
+| `get_app_keywords` `{appleId, country?}` | Tracked keywords for an app: position/popularity/difficulty/note |
+| `search_rankings` `{appleId, country?, days?, history?}` | An app's rankings, with optional history (per-day trend, delta) |
+| `get_app_ratings` `{appleId?\|query?, country?, history?}` | Ratings by storefront (live) + day-over-day deltas (apps under Competitor Watch) |
+| `extract_competitors_keywords` `{appleId?\|query?, country?}` | Reverse-engineer a competitor's keywords (NLP mining) |
+| `add_app` `{appleId?\|query?, isOwn?, country?}` | Add an app to the Rank Tracker (`isOwn` = your own apps) |
+| `add_keywords` `{appleId, keywords[], country?}` | Add up to 20 keywords + snapshot immediately |
+| `set_keyword_note` `{id, note?}` | Set / update / delete (empty note) a keyword's note |
+| `search_app_store` `{query, country?, limit?}` | Live App Store search (to find an `appleId`) |
+| `get_keyword_suggestions` `{appleId, country?}` | Keyword ideas scored by opportunity |
 
-`country` = ISO minuscule (`us`, `fr`…), défaut `us`. Les `id` de keyword viennent de
+`country` = lowercase ISO (`us`, `fr`, …), default `us`. Keyword `id`s come from
 `get_app_keywords` / `search_rankings`.
 
-## Workflows typiques
-- **Trouver puis tracker** : `search_app_store` → `add_app` → `add_keywords` → `search_rankings`.
-- **Audit d'une app trackée** : `get_app_keywords` puis `search_rankings {history:true}`.
-- **Espionner un concurrent** : `extract_competitors_keywords {query:"…"}`, puis comparer à une app trackée.
-- **Opportunités** : `get_keyword_suggestions` (exclut le déjà-tracké).
-- Présenter en **tableau trié par position** (keyword | position | popularité | difficulté).
+## Typical workflows
+- **Find then track**: `search_app_store` → `add_app` → `add_keywords` → `search_rankings`.
+- **Audit a tracked app**: `get_app_keywords`, then `search_rankings {history:true}`.
+- **Spy a competitor**: `extract_competitors_keywords {query:"…"}`, then compare to a tracked app.
+- **Find opportunities**: `get_keyword_suggestions` (excludes already-tracked terms).
+- Present keywords as a **table sorted by position** (keyword | position | popularity | difficulty).
 
-## Limites & notes
-- **Quotas de plan respectés** : Free = 1 app concurrente + 10 keywords/app ; Pro = 20 apps +
-  100 keywords/pays/app. `add_app`/`add_keywords` renvoient une erreur si le quota est atteint
-  (apps `isOwn` exemptées du cap concurrents).
-- `search_rankings`/`get_app_keywords` lisent l'historique **stocké** (snapshots quotidiens) —
-  `add_keywords` fait un snapshot immédiat pour le jour J.
-- `extract_competitors_keywords` teste en **direct** (App Store, edge-caché 1 h) : quelques secondes ;
-  `popularity` parfois `null` ; top 200 seulement.
-- `get_app_ratings` est **live** par storefront ; l'`history` n'existe que pour les apps sous Competitor Watch.
+## Limits & notes
+- **Plan quotas are enforced**: Free = 1 competitor app + 10 keywords/app; Pro = 20 apps +
+  100 keywords/country/app. `add_app`/`add_keywords` return an error when the quota is hit
+  (`isOwn` apps are exempt from the competitor cap).
+- `search_rankings`/`get_app_keywords` read **stored** history (daily snapshots) —
+  `add_keywords` takes an immediate snapshot for the current day.
+- `extract_competitors_keywords` tests candidates **live** (App Store, edge-cached 1 h): a few
+  seconds; `popularity` is sometimes `null`; top 200 only.
+- `get_app_ratings` is **live** per storefront; `history` only exists for apps under Competitor Watch.

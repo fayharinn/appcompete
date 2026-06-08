@@ -130,8 +130,8 @@ Claude Desktop section above.
 | `search_app_store` | Live App Store search (find an `appleId`) |
 | `get_keyword_suggestions` | Scored keyword ideas for an app |
 
-Ask in natural language, e.g. *"liste mes apps trackées"*, *"les rankings de Chill sur le store FR
-avec l'historique"*, *"extrais les keywords de Finch"*, *"suggère-moi des keywords pour ChillTrip"*.
+Ask in natural language, e.g. *"list my tracked apps"*, *"show Chill's rankings on the FR store with
+history"*, *"extract Finch's keywords"*, *"suggest keywords for ChillTrip"*.
 
 ## Notes
 

@@ -23,10 +23,10 @@ Guide me through setting up the AppCompete ASO plugin, step by step:
    - A JSON result with my tracked apps → success. Summarize my plan and tracked apps.
 
 3. Once connected, remind me of what I can ask, e.g.:
-   - "liste mes apps trackées"
-   - "les rankings de <app> sur le store FR avec l'historique"
-   - "ajoute les keywords X, Y, Z sur <app>"
-   - "extrais les keywords de <concurrent>"
-   - "suggère-moi des keywords pour <app>"
+   - "list my tracked apps"
+   - "show <app>'s rankings on the FR store with history"
+   - "add the keywords X, Y, Z to <app>"
+   - "extract <competitor>'s keywords"
+   - "suggest keywords for <app>"
 
 Keep it concise and never display the full API key.
