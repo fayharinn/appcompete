@@ -1,0 +1,12 @@
+{
+  "name": "appcompete-aso",
+  "description": "ASO intelligence for iOS apps — Rank Tracker, keyword rankings & history, ratings by country, competitor keyword reverse-engineering and AI suggestions, via the AppCompete remote MCP server.",
+  "version": "1.0.0",
+  "author": {
+    "name": "AppCompete"
+  },
+  "homepage": "https://appcompete.com",
+  "repository": "https://github.com/fayharinn/appcompete",
+  "license": "MIT",
+  "keywords": ["aso", "app-store", "ios", "keywords", "rank-tracker", "mcp"]
+}

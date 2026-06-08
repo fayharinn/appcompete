@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "appcompete",
+  "description": "AppCompete plugins — ASO intelligence & keyword tracking for indie iOS devs.",
+  "owner": {
+    "name": "AppCompete"
+  },
+  "pluginRoot": "./plugins",
+  "plugins": [
+    {
+      "name": "appcompete-aso",
+      "description": "ASO intelligence: Rank Tracker, keyword rankings & history, ratings by country, competitor keyword reverse-engineering and AI suggestions.",
+      "author": { "name": "AppCompete" },
+      "category": "productivity",
+      "source": "appcompete-aso",
+      "homepage": "https://appcompete.com"
+    }
+  ]
+}

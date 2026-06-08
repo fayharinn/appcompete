@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "appcompete": {
+      "type": "http",
+      "url": "https://appcompete.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APPCOMPETE_API_KEY}"
+      }
+    }
+  }
+}
